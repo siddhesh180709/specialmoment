@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let's Celebrate a Special Moment 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+h1 {
+  margin-top: 25vh;
+  font-size: 2rem;
+  padding: 0 15px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 14px 25px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 30px;
+  background: #ff4081;
+  color: white;
+  cursor: pointer;
+}
+
+.flash {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% {opacity: 1;}
+  50% {opacity: 0.3;}
+  100% {opacity: 1;}
+}
+
+.message, .game, .final-msg {
+  display: none;
+  padding: 20px;
+  max-width: 650px;
+  margin: auto;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.final-msg {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: yellow;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.5rem; }
+  .message, .game { font-size: 1rem; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Let's Celebrate a Special Moment 🎉</h1>
+
+<button onclick="start()">Click Here 💌</button>
+
+<div class="message" id="msg">
+
+<p><strong>HAPPY BIRTHDAY MY DEAREST WIFEYYYYY.....✨✨💗💗💗🧿💗💗💗✨✨</strong></p>
+
+<p>First of all I want to tell you that On your special day even of mine more , I want to express my gratitude for having you as my wife 🧿💝 Every day spent with you feels like a beautiful dream I never want to wake up from....</p>
+
+<p>^_^</p>
+
+<p>Babe you are not just my wife you are my confidante, partner, and greatest supporter.. 💞</p>
+
+<p>Once again to the woman who makes my world complete, happy birthday....You are my once-in-a-lifetime love... 💓</p>
+
+<p>I want to express you that when we are together, the world disappears, and I see only your beautiful eyes and enigmatic smile, and hear only your lovely voice... 🩷</p>
+
+<p>Every day feels like a celebration with you by my side, but today is extra special ,Happy birthday my gorgeous lady... 💘</p>
+
+<p>I was only drifting through life until I met you. You taught me how to live life to the fullest, I express my thanks to the heaven above for bringing you into my life and make it as much as beautiful that I never ever expected.... 💌</p>
+
+<p>Several lifetimes would not be enough for me to show you what you mean to me, My only request to you is that please stay with me forever don't ever leave me. My whole life is about you, for you and with you.... 💗</p>
+
+<p>I I I I Loveeee Youuuu more than anything!.........you can't even understand how much my love is mean to you!....</p>
+
+<p><strong>~ ONCE AGAIN MANY MANY HAPPY RETURNS OF THE DAY TO MY CRAZIEST WIFE!! 💗✨</strong></p>
+
+<button class="flash" onclick="showGame()">🔥 FOR FUN tap here 🔥</button>
+
+</div>
+
+<div class="game" id="game">
+  <h2>😈 Truth or Dare 😈</h2>
+  <p id="question">Tap Truth or Dare...</p>
+  <button onclick="truth()">Truth</button>
+  <button onclick="dare()">Dare</button>
+  <br><br>
+  <button onclick="showFinal()">Finish Game</button>
+</div>
+
+<div class="final-msg flash" id="finalMsg">
+  ⚠️ DON'T SKIP ANY QUESTIONS OF BOTH OF TRUTH AND DARE AND ANSWER IT IN OUR LOVEYY DOVEYY INSTAGRAM CHATS 💖🔥
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+function createConfetti() {
+  for (let i = 0; i < 180; i++) {
+    confetti.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      size: Math.random() * 6 + 2,
+      speed: Math.random() * 3 + 2,
+      color: "hsl(" + Math.random() * 360 + ",100%,50%)"
+    });
+  }
+}
+
+function drawConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  confetti.forEach(c => {
+    ctx.fillStyle = c.color;
+    ctx.fillRect(c.x, c.y, c.size, c.size);
+  });
+  updateConfetti();
+}
+
+function updateConfetti() {
+  confetti.forEach(c => {
+    c.y += c.speed;
+    if (c.y > canvas.height) {
+      c.y = -10;
+      c.x = Math.random() * canvas.width;
+    }
+  });
+}
+
+function start() {
+  document.getElementById("msg").style.display = "block";
+  createConfetti();
+  setInterval(drawConfetti, 20);
+}
+
+function showGame() {
+  document.getElementById("game").style.display = "block";
+}
+
+function showFinal() {
+  document.getElementById("finalMsg").style.display = "block";
+}
+
+const truths = [
+  "What is your deepest hidden desire about us? 😏",
+  "When did you feel most attracted to me the most? 🔥",
+  "What is one thing you never told me till now? 🤫",
+  "What do you imagine when you miss me badly? 💭",
+  "What is your wildest romantic dream with me? 😈"
+];
+
+const dares = [
+  "Send me your cutest selfie right now 😘",
+  "Give me 10 kisses virtually 💋",
+  "Say something super romantic in voice ❤️",
+  "Do your cutest dance and send video 💃",
+  "Whisper something naughty to me 😈"
+];
+
+function truth() {
+  document.getElementById("question").innerText =
+    truths[Math.floor(Math.random() * truths.length)];
+}
+
+function dare() {
+  document.getElementById("question").innerText =
+    dares[Math.floor(Math.random() * dares.length)];
+}
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
